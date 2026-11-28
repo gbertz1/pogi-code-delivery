@@ -5,13 +5,13 @@
   if(!['Rentaro','Souji','Hibari','Harutora'].includes(role))return;
   if(root.__O66_DIRECT_LOADING||root.__POGI_V3_DIRECT_STATUS?.active||root.__POGI_V3_DIRECT_STATUS?.starting)return;
   root.__O66_DIRECT_LOADING=true;
-  const status={role,phase:'FETCH',at:Date.now(),error:null,deliveryCommit:'49e209cd813511b4fa8c9fae7ecc722977f8f0c4'};
+  const status={role,phase:'FETCH',at:Date.now(),error:null,deliveryCommit:'21c818623957ba2e20c548900c7b0bc604159e70'};
   root.__O66_DIRECT_LOAD_STATUS=status;
   try{
-    const res=await root.fetch('https://raw.githubusercontent.com/gbertz1/pogi-code-delivery/49e209cd813511b4fa8c9fae7ecc722977f8f0c4/order66-v3-direct-20261128/pogipath-v99-independent-magiport.js',{cache:'no-store',mode:'cors'});
+    const res=await root.fetch('https://raw.githubusercontent.com/gbertz1/pogi-code-delivery/21c818623957ba2e20c548900c7b0bc604159e70/order66-v3-direct-20261128/pogipath-v100-mage-farm-rejoin.js',{cache:'no-store',mode:'cors'});
     if(!res.ok)throw Error('O66_BUNDLE_HTTP_'+res.status);
     const source=await res.text();
-    if(!source.startsWith('/* ORDER66 V3 DIRECT | V99 independent Magiport 6dea1961f0a514ec7d5ab165ac40698e430b7f4c | 120 modules */'))throw Error('O66_BUNDLE_IDENTITY_MISMATCH');
+    if(!source.startsWith('/* ORDER66 V3 DIRECT | V100 mage farm rejoin 12d83b62837279282412b44ebb9833091c82c6af | 120 modules */'))throw Error('O66_BUNDLE_IDENTITY_MISMATCH');
     status.phase='EVAL';
     (0,eval)(source);
     status.phase='BOOT_REQUESTED';
