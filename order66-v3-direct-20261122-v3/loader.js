@@ -5,13 +5,13 @@
   if(!['Rentaro','Souji','Hibari','Harutora'].includes(role))return;
   if(root.__O66_DIRECT_LOADING||root.__POGI_V3_DIRECT_STATUS?.active||root.__POGI_V3_DIRECT_STATUS?.starting)return;
   root.__O66_DIRECT_LOADING=true;
-  const status={role,phase:'FETCH',at:Date.now(),error:null,deliveryCommit:'50bca174ccad3b51755bb0e19c5d2020c3930bfb'};
+  const status={role,phase:'FETCH',at:Date.now(),error:null,deliveryCommit:'8284142dcd23a3d518963a685d818fe60645015f'};
   root.__O66_DIRECT_LOAD_STATUS=status;
   try{
-    const res=await root.fetch('https://raw.githubusercontent.com/gbertz1/pogi-code-delivery/50bca174ccad3b51755bb0e19c5d2020c3930bfb/order66-v3-direct-20261128/pogipath-v95-boss-reports.js',{cache:'no-store',mode:'cors'});
+    const res=await root.fetch('https://raw.githubusercontent.com/gbertz1/pogi-code-delivery/8284142dcd23a3d518963a685d818fe60645015f/order66-v3-direct-20261128/pogipath-v96-native-boss-cm.js',{cache:'no-store',mode:'cors'});
     if(!res.ok)throw Error('O66_BUNDLE_HTTP_'+res.status);
     const source=await res.text();
-    if(!source.startsWith('/* ORDER66 V3 DIRECT | V95 V2-style boss reports 371074f4cf04e6c31b2c6810c0f08daa155cff1b | 120 modules */'))throw Error('O66_BUNDLE_IDENTITY_MISMATCH');
+    if(!source.startsWith('/* ORDER66 V3 DIRECT | V96 native boss CM cecb66aa16fc8131e0043a01ede03479ca44d749 | 120 modules */'))throw Error('O66_BUNDLE_IDENTITY_MISMATCH');
     status.phase='EVAL';
     (0,eval)(source);
     status.phase='BOOT_REQUESTED';
