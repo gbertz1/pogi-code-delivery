@@ -5,13 +5,13 @@
   if(!['Rentaro','Souji','Hibari','Harutora'].includes(role))return;
   if(root.__O66_DIRECT_LOADING||root.__POGI_V3_DIRECT_STATUS?.active||root.__POGI_V3_DIRECT_STATUS?.starting)return;
   root.__O66_DIRECT_LOADING=true;
-  const status={role,phase:'FETCH',at:Date.now(),error:null,deliveryCommit:'60b46fc90ca72250bf7eaaccabc26b8690aaa470'};
+  const status={role,phase:'FETCH',at:Date.now(),error:null,deliveryCommit:'c850f0139f4bcff33718bf83a5519b4afe64c81c'};
   root.__O66_DIRECT_LOAD_STATUS=status;
   try{
-    const res=await root.fetch('https://raw.githubusercontent.com/gbertz1/pogi-code-delivery/60b46fc90ca72250bf7eaaccabc26b8690aaa470/order66-v3-direct-20261128/pogipath-v116-1-native-tunnel.js',{cache:'no-store',mode:'cors'});
+    const res=await root.fetch('https://raw.githubusercontent.com/gbertz1/pogi-code-delivery/c850f0139f4bcff33718bf83a5519b4afe64c81c/order66-v3-direct-20261128/pogipath-v117-fighter-whitelist-handoff.js',{cache:'no-store',mode:'cors'});
     if(!res.ok)throw Error('O66_BUNDLE_HTTP_'+res.status);
     const source=await res.text();
-    if(!source.startsWith('/* ORDER66 V3 DIRECT | V116.1 Mountain Tunnel and two-slot reserve ec3a095482f84e1ee26833bb4981786ca3c09d02 | 120 modules */'))throw Error('O66_BUNDLE_IDENTITY_MISMATCH');
+    if(!source.startsWith('/* ORDER66 V3 DIRECT | V117 whitelist-only fighter handoff 2cf3d4f6921d4c53de55cd239c2b9f624817243a | 120 modules */'))throw Error('O66_BUNDLE_IDENTITY_MISMATCH');
     status.phase='EVAL';
     (0,eval)(source);
     status.phase='BOOT_REQUESTED';
