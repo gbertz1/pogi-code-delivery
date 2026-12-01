@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "sourceCommit": "b78af47e12557a2ff35e77aeecfcd4967e6913df",
+  "deliveryCommit": "526ae8f1821b3abe9126a9f1b9fed261c7da6564",
+  "bundleRel": "order66-v3-direct-20261128/pogipath-auto-b78af47e12557a2ff35e77aeecfcd4967e6913df.js",
+  "sha256": "db699cf90ae9c75de1628948662f1858e08912e783be869a079c013cc1249d72",
+  "header": "/* ORDER66 V3 DIRECT | AUTO b78af47e12557a2ff35e77aeecfcd4967e6913df | 122 modules */",
+  "workflowRun": "46593287935"
+}
