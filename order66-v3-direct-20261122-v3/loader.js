@@ -5,13 +5,13 @@
   if(!['Rentaro','Souji','Hibari','Harutora'].includes(role))return;
   if(root.__O66_DIRECT_LOADING||root.__POGI_V3_DIRECT_STATUS?.active||root.__POGI_V3_DIRECT_STATUS?.starting)return;
   root.__O66_DIRECT_LOADING=true;
-  const status={role,phase:'FETCH',at:Date.now(),error:null,deliveryCommit:"1863346d60e9fbad259a6d2931ad4461b5aadbc8"};
+  const status={role,phase:'FETCH',at:Date.now(),error:null,deliveryCommit:"2386852fcad0b310bfd07bb3290e17e10f405d20"};
   root.__O66_DIRECT_LOAD_STATUS=status;
   try{
-    const res=await root.fetch("https://raw.githubusercontent.com/gbertz1/pogi-code-delivery/1863346d60e9fbad259a6d2931ad4461b5aadbc8/order66-v3-direct-20261128/pogipath-auto-5042fe97189b262d5b295e4f882eeeb89e051b2c.js",{cache:'no-store',mode:'cors'});
+    const res=await root.fetch("https://raw.githubusercontent.com/gbertz1/pogi-code-delivery/2386852fcad0b310bfd07bb3290e17e10f405d20/order66-v3-direct-20261128/pogipath-auto-27d0b31f2cb2b8c96f810e09e67a42727e1e35d6.js",{cache:'no-store',mode:'cors'});
     if(!res.ok)throw Error('O66_BUNDLE_HTTP_'+res.status);
     const source=await res.text();
-    if(!source.startsWith("/* ORDER66 V3 DIRECT | AUTO 5042fe97189b262d5b295e4f882eeeb89e051b2c | 122 modules */"))throw Error('O66_BUNDLE_IDENTITY_MISMATCH');
+    if(!source.startsWith("/* ORDER66 V3 DIRECT | AUTO 27d0b31f2cb2b8c96f810e09e67a42727e1e35d6 | 122 modules */"))throw Error('O66_BUNDLE_IDENTITY_MISMATCH');
     status.phase='EVAL';(0,eval)(source);status.phase='BOOT_REQUESTED';
   }catch(e){status.phase='FAILED';status.error=String(e?.message||e);try{root.game_log?.('O66 '+role+' loader: '+status.error)}catch(_){}}
   finally{root.__O66_DIRECT_LOADING=false}
