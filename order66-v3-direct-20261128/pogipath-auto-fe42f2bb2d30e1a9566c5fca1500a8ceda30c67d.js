@@ -1,4 +1,4 @@
-/* ORDER66 V3 DIRECT | AUTO fe42f2bb2d30e1a9566c5fca1500a8ceda30c67d | 149 modules */
+/* ORDER66 V3 DIRECT | REGULAR_BOSS_AGGRO_20261224 | 149 modules */
 (function(root){"use strict";const defs={"adapters/adventureland/LiveAdapters.js":[function(require,module,exports){
 'use strict';
 
@@ -5330,9 +5330,9 @@ function createWarriorV2Runtime({
      telemetry.observeBoss({id:m.id,mtype:m.mtype,map:c().map});
    const snapshot=farmStatus()||{};
    // Restore regular-boss aggro before generic farm/rescue utilities;
-   // native cooldown, nearby healer and existing HP safety still apply.
+   // native cooldown, nearby healer and critical recovery still apply.
    // No new timer or attack owner. Re-read native aggro every heartbeat.
-   if(hp>.65&&timeout()-lastTaunt>=150&&ready('taunt')){
+   if(timeout()-lastTaunt>=150&&ready('taunt')){
     const plan=selectRegularBossTaunt({self:c(),entities:root.parent?.entities||{},boss,
       healerReady:healer(),cooldownReady:true,mp:Number(c().mp||0),
       range:Number(root.G?.skills?.taunt?.range||200),mpCost:Number(root.G?.skills?.taunt?.mp??40)});
@@ -5598,7 +5598,8 @@ function selectRegularBossTaunt({self,entities={},boss={},healerReady=false,cool
     (e.map&&self?.map&&e.map!==self.map)||
     (e.in!=null&&self?.in!=null&&String(e.in)!==String(self.in)))return [];
   const id=String(e.id||key),d=dist(self,e);
-  if(active&&(!boss.target_id||id!==String(boss.target_id)||e.mtype!==boss.mtype))return [];
+  // No server boss ID yet: match the regular-boss mission mtype; respect a known ID.
+  if(active&&(e.mtype!==boss.mtype||(boss.target_id&&id!==String(boss.target_id))))return [];
   if(!Number.isFinite(d)||d>Number(range))return [];
   const raw=e.target,alias=typeof raw==='object'&&raw!==null?String(raw.name??raw.id??''):String(raw??'');
   const victim=entities[alias];const name=String(victim?.name??alias);
