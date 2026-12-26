@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "sourceCommit": "fe42f2bb2d30e1a9566c5fca1500a8ceda30c67d",
-  "deliveryCommit": "7104ccffef13f6668936abe0a92053030c30e262",
-  "bundleRel": "order66-v3-direct-20261128/pogipath-auto-fe42f2bb2d30e1a9566c5fca1500a8ceda30c67d.js",
-  "sha256": "d9bad4884b656529f034c2bb3091fc7115fd3ad407084f2587e9cdc9ea657d6d",
-  "header": "/* ORDER66 V3 DIRECT | AUTO fe42f2bb2d30e1a9566c5fca1500a8ceda30c67d | 149 modules */",
-  "workflowRun": "51189185935"
+  "sourceCommit": "0c8bb364ab9c4a3a5684e21bd40b924966148e3b",
+  "deliveryCommit": "ca20d0a88fdd48e0818958a92178ca8fa59cf4fc",
+  "bundleRel": "order66-v3-direct-20261128/pogipath-auto-0c8bb364ab9c4a3a5684e21bd40b924966148e3b.js",
+  "sha256": "f3b378bf1ce6e31c41f8d35ec638c72c0244309586a1a100d65908bb1621b23c",
+  "header": "/* ORDER66 V3 DIRECT | AUTO 0c8bb364ab9c4a3a5684e21bd40b924966148e3b | 149 modules */",
+  "workflowRun": "52002439824"
 }
